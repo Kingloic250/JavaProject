@@ -305,20 +305,20 @@ public class SocketServer {
         }
 
         private String handleAddTransaction(String[] parts) {
-            if (parts.length < 7) return "ERROR|Invalid format";
+            if (parts.length < 6) return "ERROR|Invalid format: expected 6 parts, got " + parts.length;
             try {
                 Transaction t = new Transaction(userId, parseIntOrNull(parts[1]), parts[2],
                     new java.math.BigDecimal(parts[3]), parts[4], java.sql.Date.valueOf(parts[5]));
                 boolean added = transactionDAO.addTransaction(t);
                 broadcastToAdmins("UPDATE|TRANSACTIONS");
                 return added ? "SUCCESS|ADD_TRANSACTION" : "ERROR|Add failed";
-            } catch (SQLException e) {
-                return "ERROR|" + e.getMessage();
+            } catch (Exception e) {
+                return "ERROR|" + e.getClass().getSimpleName() + ": " + e.getMessage();
             }
         }
 
         private String handleUpdateTransaction(String[] parts) {
-            if (parts.length < 7) return "ERROR|Invalid format";
+            if (parts.length < 7) return "ERROR|Invalid format: expected 7 parts, got " + parts.length;
             try {
                 Transaction t = new Transaction(userId, parseIntOrNull(parts[1]), parts[2],
                     new java.math.BigDecimal(parts[3]), parts[4], java.sql.Date.valueOf(parts[5]));
