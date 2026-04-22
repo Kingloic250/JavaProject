@@ -56,6 +56,7 @@ INSERT INTO users (username, password, role) VALUES
 
 -- Insert default categories
 INSERT INTO categories (name, description, created_by) VALUES 
+('General', 'General category', 1),
 ('Salary', 'Monthly salary income', 1),
 ('Freelance', 'Freelance work income', 1),
 ('Food', 'Food and groceries', 1),
@@ -68,3 +69,7 @@ INSERT INTO categories (name, description, created_by) VALUES
 -- Insert sample regular user (password: user123)
 INSERT INTO users (username, password, role) VALUES 
 ('user', 'user123', 'USER');
+
+-- Update existing transactions and budgets with null category_id to General (id=1)
+UPDATE transactions SET category_id = 1 WHERE category_id IS NULL;
+UPDATE budgets SET category_id = 1 WHERE category_id IS NULL;

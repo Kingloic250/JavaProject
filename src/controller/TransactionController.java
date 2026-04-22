@@ -28,7 +28,10 @@ public class TransactionController {
 
     public static boolean addTransaction(Integer categoryId, String type, BigDecimal amount, String description, Date date) {
         String catId = categoryId != null ? String.valueOf(categoryId) : "";
-        String response = AuthController.sendCommand("ADD_TRANSACTION|" + catId + "|" + type + "|" + amount + "|" + description + "|" + date);
+        String command = "ADD_TRANSACTION|" + catId + "|" + type + "|" + amount + "|" + description + "|" + date;
+        System.out.println("[CLIENT] Sending: " + command);
+        String response = AuthController.sendCommand(command);
+        System.out.println("[CLIENT] Response: " + response);
         return response != null && response.startsWith("SUCCESS|ADD_TRANSACTION");
     }
 

@@ -307,7 +307,9 @@ public class SocketServer {
         private String handleAddTransaction(String[] parts) {
             if (parts.length < 6) return "ERROR|Invalid format: expected 6 parts, got " + parts.length;
             try {
-                Transaction t = new Transaction(userId, parseIntOrNull(parts[1]), parts[2],
+                Integer catId = parseIntOrNull(parts[1]);
+                System.out.println("[DEBUG] Adding transaction - categoryId from UI: " + catId);
+                Transaction t = new Transaction(userId, catId, parts[2],
                     new java.math.BigDecimal(parts[3]), parts[4], java.sql.Date.valueOf(parts[5]));
                 boolean added = transactionDAO.addTransaction(t);
                 broadcastToAdmins("UPDATE|TRANSACTIONS");

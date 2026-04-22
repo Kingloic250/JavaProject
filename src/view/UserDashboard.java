@@ -41,7 +41,16 @@ public class UserDashboard extends JFrame {
         tabbedPane.add("Budgets", createBudgetsPanel());
         tabbedPane.add("Summary", createSummaryPanel());
 
-        add(tabbedPane);
+        JPanel topPanel = new JPanel(new BorderLayout());
+        JLabel welcomeLabel = new JLabel("Welcome, " + AuthController.getCurrentUser().getUsername());
+        welcomeLabel.setFont(new Font("Arial", Font.BOLD, 12));
+        JButton logoutBtn = new JButton("Logout");
+        logoutBtn.addActionListener(e -> logout());
+        topPanel.add(welcomeLabel, BorderLayout.WEST);
+        topPanel.add(logoutBtn, BorderLayout.EAST);
+        topPanel.add(tabbedPane, BorderLayout.CENTER);
+
+        add(topPanel);
 
         JMenuBar menuBar = new JMenuBar();
         JMenu fileMenu = new JMenu("File");
@@ -237,6 +246,11 @@ public class UserDashboard extends JFrame {
         if (result == JOptionPane.OK_OPTION) {
             try {
                 Category selected = (Category) categoryCombo.getSelectedItem();
+                if (selected == null) {
+                    JOptionPane.showMessageDialog(this, "Please select a category");
+                    return;
+                }
+                System.out.println("[VIEW] Selected category ID: " + selected.getId() + ", name: " + selected.getName());
                 String type = (String) typeCombo.getSelectedItem();
                 BigDecimal amount = new BigDecimal(amountField.getText().trim());
                 String desc = descField.getText().trim();
@@ -296,6 +310,10 @@ public class UserDashboard extends JFrame {
         if (result == JOptionPane.OK_OPTION) {
             try {
                 Category selectedCat = (Category) categoryCombo.getSelectedItem();
+                if (selectedCat == null) {
+                    JOptionPane.showMessageDialog(this, "Please select a category");
+                    return;
+                }
                 String type = (String) typeCombo.getSelectedItem();
                 BigDecimal amount = new BigDecimal(amountField.getText().trim());
                 String desc = descField.getText().trim();
@@ -348,6 +366,10 @@ public class UserDashboard extends JFrame {
         if (result == JOptionPane.OK_OPTION) {
             try {
                 Category selected = (Category) categoryCombo.getSelectedItem();
+                if (selected == null) {
+                    JOptionPane.showMessageDialog(this, "Please select a category");
+                    return;
+                }
                 BigDecimal amount = new BigDecimal(amountField.getText().trim());
                 String month = monthField.getText().trim();
 

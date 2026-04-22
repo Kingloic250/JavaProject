@@ -36,7 +36,17 @@ public class AdminDashboard extends JFrame {
         tabbedPane.add("Categories", createCategoriesPanel());
         tabbedPane.add("Transactions", createTransactionsPanel());
 
-        add(tabbedPane);
+        JPanel topPanel = new JPanel(new BorderLayout());
+        JLabel welcomeLabel = new JLabel("Welcome, " + AuthController.getCurrentUser().getUsername() + " (Admin)");
+        welcomeLabel.setFont(new Font("Arial", Font.BOLD, 12));
+        welcomeLabel.setForeground(new Color(0, 100, 200));
+        JButton logoutBtn = new JButton("Logout");
+        logoutBtn.addActionListener(e -> logout());
+        topPanel.add(welcomeLabel, BorderLayout.WEST);
+        topPanel.add(logoutBtn, BorderLayout.EAST);
+        topPanel.add(tabbedPane, BorderLayout.CENTER);
+
+        add(topPanel);
 
         JMenuBar menuBar = new JMenuBar();
         JMenu fileMenu = new JMenu("File");

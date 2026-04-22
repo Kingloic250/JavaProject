@@ -28,11 +28,15 @@ public class SocketClient {
     }
 
     public String sendMessage(String message) {
+        System.out.println("[SOCKET CLIENT] Sending message: " + message);
         try {
             out.println(message);
+            System.out.println("[SOCKET CLIENT] Waiting for response...");
             String response = in.readLine();
+            System.out.println("[SOCKET CLIENT] Received: " + response);
             return response;
         } catch (IOException e) {
+            System.err.println("[SOCKET CLIENT] Error: " + e.getMessage());
             return "ERROR|" + e.getMessage();
         }
     }

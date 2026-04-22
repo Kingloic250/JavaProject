@@ -59,8 +59,11 @@ public class AuthController {
     }
 
     public static String sendCommand(String command) {
+        System.out.println("[AUTH CONTROLLER] sendCommand called with: " + command);
         if (socketClient != null && socketClient.isConnected()) {
-            return socketClient.sendMessage(command);
+            String response = socketClient.sendMessage(command);
+            System.out.println("[AUTH CONTROLLER] Response: " + response);
+            return response;
         }
         return "ERROR|Not connected to server";
     }
